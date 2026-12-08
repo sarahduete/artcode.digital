@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="ArtCode Creative Digital Studio — sites, soluções digitais, social media e design para marcas que querem crescer.">
-  <meta name="theme-color" content="#2A0F2E">
+  <meta name="theme-color" content="#170B12">
   <title>ArtCode | Creative Digital Studio</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -214,6 +214,35 @@
       .footer-row { flex-direction:column;align-items:flex-start; }
       .footer-links { flex-wrap:wrap; }
     }
+
+    .brand { gap:0; }
+    .brand-logo { width:66px;height:66px;border-radius:0;object-fit:contain; }
+    footer .brand-logo { width:78px;height:78px; }
+    .hero { padding-top:82px; }
+    .hero h1 { max-width:690px; }
+    .trust-strip { padding:22px 0;background:#170B12;color:#F9DCE8; }
+    .trust-items { display:flex;justify-content:center;gap:22px 38px;flex-wrap:wrap;font-size:.82rem;font-weight:700; }
+    .about-mark { padding:28px; }
+    .about-logo { position:relative;z-index:2;width:min(66%,250px);height:auto;max-height:250px;object-fit:contain;filter:drop-shadow(0 15px 28px rgba(0,0,0,.22)); }
+    .process { background:#FFF9FC; }
+    .process-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:14px; }
+    .process-step { padding:25px 22px;border:1px solid var(--line);border-radius:20px;background:#fff; }
+    .process-step span { display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#F9DCE8;color:#9B315F;font:800 .85rem Manrope;margin-bottom:17px; }
+    .process-step h3 { color:var(--plum);font-size:1.05rem;margin:0 0 8px; }
+    .process-step p,.faq-item p { color:var(--muted);font-size:.88rem;margin:0; }
+    .faq { background:#FBEAF1; }
+    .faq-list { max-width:850px;display:grid;gap:11px; }
+    .faq-item { background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 20px; }
+    .faq-item summary { cursor:pointer;list-style:none;padding:19px 28px 19px 0;font-weight:700;color:var(--plum);position:relative; }
+    .faq-item summary::-webkit-details-marker { display:none; }
+    .faq-item summary:after { content:"+";position:absolute;right:0;top:15px;color:#C7477F;font-size:1.35rem; }
+    .faq-item[open] summary:after { content:"−"; }
+    .faq-item p { padding:0 0 19px; }
+    .contact-panel { box-shadow:0 20px 60px rgba(89,26,54,.1); }
+    a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid #C7477F;outline-offset:3px; }
+    @media(max-width:900px) { .process-grid { grid-template-columns:repeat(2,1fr); } .navlinks.open { display:flex; } }
+    @media(max-width:600px) { .process-grid { grid-template-columns:1fr; } .trust-items { justify-content:flex-start;font-size:.75rem;gap:10px 18px; } .about-logo { width:min(70%,210px); } .brand-logo { width:58px;height:58px; } footer .brand-logo { width:68px;height:68px; } .footer-row { align-items:center;text-align:center; } .footer-links { justify-content:center; } .navlinks { top:72px; } }
+
   </style>
 </head>
 <body>
@@ -224,7 +253,7 @@
           <img class="brand-logo" src="artcode-logo.jfif" alt="ArtCode — Creative Digital Studio">
         </a>
         <div class="navlinks" id="navlinks">
-          <a href="#servicos">Serviços</a><a href="#solucoes">Soluções</a><a href="#portfolio">Portfólio</a><a href="#sobre">Sobre</a>
+          <a href="#servicos">Serviços</a><a href="#solucoes">Soluções</a><a href="#portfolio">Portfólio</a><a href="#sobre">Sobre</a><a href="#processo">Como funciona</a>
         </div>
         <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navlinks">☰</button>
         <a class="nav-cta" href="https://wa.me/5511955002572?text=Ol%C3%A1%21%20Quero%20solicitar%20um%20or%C3%A7amento%20com%20a%20ArtCode.">Solicitar orçamento ↗</a>
@@ -286,8 +315,8 @@
           <p>Além de projetos sob medida, a ArtCode apresenta soluções digitais para facilitar a relação entre marcas e clientes.</p>
         </div>
         <div class="solution-grid">
-          <article class="solution-card reveal"><div class="solution-label">Para facilitar pedidos</div><h3>SystemPedidos</h3><p>Uma solução digital pensada para tornar o processo de pedidos mais organizado e oferecer uma experiência prática ao cliente.</p><a href="mailto:sarah.duete@gmail.com?subject=Quero%20conhecer%20o%20SystemPedidos">Tenho interesse ↗</a></article>
-          <article class="solution-card reveal"><div class="solution-label">Para valorizar quem volta</div><h3>Cartão Fidelidade Digital</h3><p>Leve a fidelização para o digital com uma apresentação simples, moderna e alinhada à identidade da sua marca.</p><a href="https://wa.me/5511955002572?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20Cart%C3%A3o%20Fidelidade%20Digital.%20Digital">Tenho interesse ↗</a></article>
+          <article class="solution-card reveal"><div class="solution-label">Para facilitar pedidos</div><h3>SystemPedidos</h3><p>Uma solução digital pensada para tornar o processo de pedidos mais organizado e oferecer uma experiência prática ao cliente.</p><a href="https://wa.me/5511955002572?text=Ol%C3%A1%21%20Quero%20conhecer%20o%20SystemPedidos">Tenho interesse ↗</a></article>
+          <article class="solution-card reveal"><div class="solution-label">Para valorizar quem volta</div><h3>Cartão Fidelidade Digital</h3><p>Leve a fidelização para o digital com uma apresentação simples, moderna e alinhada à identidade da sua marca.</p><a href="https://wa.me/5511955002572?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20Cart%C3%A3o%20Fidelidade%20Digital">Tenho interesse ↗</a></article>
         </div>
       </div>
     </section>
@@ -296,8 +325,8 @@
       <div class="container">
         <div class="section-head reveal">
           <div class="eyebrow">Projetos selecionados</div>
-          <h2>Ideias que já saíram do papel.</h2>
-          <p>Uma seleção de projetos desenvolvidos por Sarah Duete, mostrando diferentes possibilidades de presença digital.</p>
+          <h2>Projetos selecionados, feitos para marcas reais.</h2>
+          <p>Conheça alguns trabalhos e explore o portfólio completo para ver outras experiências e projetos.</p>
         </div>
         <div class="portfolio-grid">
           <article class="project reveal"><div class="project-preview bg-cake"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-content" style="background:#fff7fa;color:#87516e">GeCakes<br>♡</div></div></div><div class="project-info"><small>Site institucional</small><h3>GeCakes — Bolos e Doces</h3><p>Apresentação da marca, produtos e informações de contato.</p><a class="project-link" href="https://gecakes.netlify.app/" target="_blank" rel="noopener">Visualizar projeto ↗</a></div></article>
@@ -310,7 +339,7 @@
 
     <section class="about" id="sobre">
       <div class="container about-grid">
-        <div class="about-mark reveal"><div class="monogram">AC</div></div>
+        <div class="about-mark reveal"><img class="about-logo" src="artcode-logo.jfif" alt="Logo oficial da ArtCode"></div>
         <div class="about-copy reveal">
           <div class="eyebrow">Sobre a ArtCode</div>
           <h2>Criatividade que conecta. Tecnologia que transforma.</h2>
@@ -321,7 +350,7 @@
       </div>
     </section>
 
-    <section class="contact" id="contato">
+    <section class="process" id="processo"><div class="container"><div class="section-head reveal"><div class="eyebrow">Como funciona</div><h2>Do primeiro papo à entrega do projeto.</h2><p>Um processo simples e transparente para tirar sua ideia do papel.</p></div><div class="process-grid"><article class="process-step reveal"><span>01</span><h3>Conversa inicial</h3><p>Entendemos seu negócio, seus objetivos e o que você precisa.</p></article><article class="process-step reveal"><span>02</span><h3>Planejamento</h3><p>Definimos a proposta, o escopo e a direção visual do projeto.</p></article><article class="process-step reveal"><span>03</span><h3>Criação</h3><p>Desenvolvemos a solução e alinhamos os detalhes com você.</p></article><article class="process-step reveal"><span>04</span><h3>Entrega</h3><p>Apresentamos o resultado final e orientamos os próximos passos.</p></article></div></div></section><section class="faq" id="duvidas"><div class="container"><div class="section-head reveal"><div class="eyebrow">Dúvidas frequentes</div><h2>Antes de começar, vamos esclarecer.</h2><p>Se sua dúvida não estiver aqui, fale diretamente com a ArtCode.</p></div><div class="faq-list"><details class="faq-item reveal"><summary>Como solicito um orçamento?</summary><p>Entre em contato pelo WhatsApp e conte um pouco sobre seu negócio e o serviço desejado. A proposta é preparada de acordo com o escopo do projeto.</p></details><details class="faq-item reveal"><summary>Quanto tempo leva para desenvolver um site?</summary><p>O prazo depende do tipo de projeto, das funcionalidades e dos materiais necessários. O prazo estimado é informado na proposta.</p></details><details class="faq-item reveal"><summary>Posso pedir alterações durante o projeto?</summary><p>Sim. As etapas de alinhamento e os limites de ajustes são combinados na proposta para manter o processo organizado.</p></details><details class="faq-item reveal"><summary>A ArtCode também cria conteúdo para Instagram?</summary><p>Sim. Oferecemos criação de artes para redes sociais e serviços de Social Media, conforme a necessidade da marca.</p></details></div></div></section><section class="contact" id="contato">
       <div class="container">
         <div class="contact-panel reveal">
           <div><div class="eyebrow">Vamos conversar?</div><h2>Sua próxima ideia pode começar aqui.</h2><p>Conte um pouco sobre seu negócio e o que você deseja criar. Vamos pensar em uma solução para sua marca.</p></div>
@@ -335,7 +364,7 @@
     <div class="container footer-row">
       <a class="brand" href="#inicio" aria-label="ArtCode início"><img class="brand-logo" src="artcode-logo.jfif" alt="ArtCode — Creative Digital Studio"></a>
       <p>© 2026 ArtCode. Criatividade que conecta. Tecnologia que transforma.</p>
-      <div class="footer-links"><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="https://projetos-sarah.onrender.com/" target="_blank" rel="noopener">Sarah Duete</a></div>
+      <div class="footer-links"><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#contato">Contato</a><a href="https://projetos-sarah.onrender.com/" target="_blank" rel="noopener">Sarah Duete</a></div>
     </div>
   </footer>
 
