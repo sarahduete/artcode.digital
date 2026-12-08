@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ArtCode Creative Digital Studio — sites, soluções digitais, social media e design para marcas que querem crescer.">
+  <meta name="theme-color" content="#2A0F2E">
+  <title>ArtCode | Creative Digital Studio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --rose: #D98FB3;
+      --rose-light: #F8E6ED;
+      --plum: #2A0F2E;
+      --ink: #1A1A1A;
+      --muted: #746B73;
+      --paper: #FFFAFC;
+      --white: #FFFFFF;
+      --line: rgba(42,15,46,.12);
+      --shadow: 0 24px 70px rgba(42,15,46,.10);
+      --radius: 26px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: "DM Sans", sans-serif; line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, calc(100% - 44px)); margin: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: rgba(255,250,252,.88); border-bottom: 1px solid var(--line);
+    }
+    nav { height: 82px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:11px; font-family:Manrope,sans-serif; font-weight:800; letter-spacing:-1px; font-size:1.35rem; }
+    .brand-mark {
+      width:39px; height:39px; border-radius:13px; display:grid; place-items:center;
+      color:var(--plum); background:linear-gradient(145deg,#F8E6ED,#D98FB3);
+      font-size:1rem; box-shadow:0 7px 20px rgba(217,143,179,.28);
+    }
+    .brand small { display:block; font:600 .53rem "DM Sans",sans-serif; letter-spacing:2.1px; color:var(--muted); margin-top:-5px; }
+    .navlinks { display:flex; align-items:center; gap:27px; font-size:.88rem; color:#514650; }
+    .navlinks a:hover { color:#A85D85; }
+    .nav-cta,.btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:9px;
+      border-radius:999px; padding:13px 20px; font-weight:700; font-size:.9rem;
+      transition:.2s ease; border:1px solid transparent;
+    }
+    .nav-cta,.btn-primary { background:var(--plum); color:white; }
+    .nav-cta:hover,.btn-primary:hover { background:#4A2050; transform:translateY(-2px); }
+    .btn-outline { border-color:rgba(42,15,46,.2); color:var(--plum); background:rgba(255,255,255,.5); }
+    .btn-outline:hover { border-color:var(--rose); background:white; }
+    .hero { padding:92px 0 84px; overflow:hidden; position:relative; }
+    .hero:before {
+      content:""; position:absolute; width:540px; height:540px; right:-120px; top:-170px;
+      border-radius:50%; background:radial-gradient(circle,rgba(217,143,179,.27),rgba(248,230,237,.04) 68%,transparent 70%);
+      pointer-events:none;
+    }
+    .hero-grid { display:grid; grid-template-columns:1.08fr .92fr; align-items:center; gap:65px; position:relative; }
+    .eyebrow { color:#A85D85; text-transform:uppercase; letter-spacing:2.5px; font-size:.72rem; font-weight:800; display:flex; align-items:center; gap:10px; }
+    .eyebrow:before { content:""; width:25px; height:1px; background:var(--rose); }
+    h1,h2,h3 { font-family:Manrope,sans-serif; line-height:1.12; letter-spacing:-1.5px; }
+    h1 { font-size:clamp(2.8rem,5.4vw,5rem); margin:22px 0; color:var(--plum); }
+    h1 span { color:#C5789D; }
+    .hero-copy { max-width:570px; font-size:1.08rem; color:var(--muted); }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+    .micro-note { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:.82rem; margin-top:26px; }
+    .micro-note i { width:8px;height:8px;border-radius:50%;background:#8BBD9B;display:inline-block; }
+    .hero-art {
+      min-height:440px; position:relative; border-radius:34px; padding:25px;
+      background:linear-gradient(145deg,#F9EAF0,#E8C4D5 52%,#D98FB3);
+      box-shadow:var(--shadow); overflow:hidden;
+    }
+    .hero-art:before,.hero-art:after { content:""; position:absolute; border:1px solid rgba(255,255,255,.55); border-radius:50%; }
+    .hero-art:before { width:360px;height:360px;right:-80px;top:-95px; }
+    .hero-art:after { width:260px;height:260px;left:-90px;bottom:-130px; }
+    .art-window {
+      position:absolute; inset:54px 38px 45px; border-radius:20px; background:rgba(255,255,255,.88);
+      box-shadow:0 25px 55px rgba(65,25,56,.16); padding:23px; transform:rotate(-4deg);
+      border:1px solid rgba(255,255,255,.9);
+    }
+    .window-top { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #eee4e9; padding-bottom:15px; }
+    .dots { display:flex; gap:5px; } .dots b { width:7px;height:7px;border-radius:50%;background:#D9B4C7; }
+    .mini-brand { color:var(--plum);font:800 .75rem Manrope,sans-serif;letter-spacing:1px; }
+    .mini-layout { display:grid;grid-template-columns:1fr .8fr;gap:16px;margin-top:23px;align-items:center; }
+    .mini-title { font:800 1.55rem/1.1 Manrope,sans-serif;color:var(--plum);letter-spacing:-1px; }
+    .mini-text { color:#8B7B86;font-size:.62rem;margin-top:10px;max-width:150px; }
+    .mini-button { display:inline-block;background:var(--plum);color:white;padding:8px 12px;border-radius:30px;font-size:.58rem;margin-top:14px; }
+    .mini-orb { aspect-ratio:1;border-radius:48% 52% 57% 43%;background:linear-gradient(145deg,#E6B5CD,#9D5D83);position:relative; }
+    .mini-orb:after { content:"AC";position:absolute;inset:0;display:grid;place-items:center;color:white;font:800 2rem Manrope; }
+    .mini-cards { display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:24px; }
+    .mini-cards span { height:55px;border-radius:9px;background:linear-gradient(135deg,#F8E6ED,#E8C4D5); }
+    .float-tag { position:absolute;z-index:2;background:white;border-radius:15px;padding:12px 16px;box-shadow:0 12px 30px rgba(42,15,46,.13);font-size:.75rem;font-weight:700;color:var(--plum); }
+    .tag-one { right:15px;top:72px; } .tag-two { left:9px;bottom:60px; }
+    section { padding:88px 0; }
+    .section-head { max-width:650px; margin-bottom:42px; }
+    .section-head h2 { font-size:clamp(2rem,3.5vw,3.15rem); color:var(--plum); margin:15px 0; }
+    .section-head p { color:var(--muted); margin:0; }
+    .services { background:#F9F0F4; }
+    .service-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:17px; }
+    .service-card {
+      background:rgba(255,255,255,.82); border:1px solid rgba(42,15,46,.07); border-radius:22px;
+      padding:27px; min-height:235px; transition:.25s ease;
+    }
+    .service-card:hover { transform:translateY(-5px);box-shadow:var(--shadow); }
+    .service-icon { width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--rose-light);color:var(--plum);font-size:1.2rem;margin-bottom:22px; }
+    .service-card h3 { font-size:1.17rem;letter-spacing:-.5px;margin:0 0 10px;color:var(--plum); }
+    .service-card p { color:var(--muted);font-size:.9rem;margin:0; }
+    .service-card .small-link { display:inline-block;margin-top:18px;color:#A85D85;font-size:.8rem;font-weight:700; }
+    .solutions { background:var(--plum);color:white;position:relative;overflow:hidden; }
+    .solutions:after { content:"";position:absolute;width:500px;height:500px;border-radius:50%;border:1px solid rgba(217,143,179,.18);right:-180px;top:-240px; }
+    .solutions .section-head h2 { color:white; }
+    .solutions .section-head p { color:#D9C9D7; }
+    .solution-grid { display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative;z-index:1; }
+    .solution-card { border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:30px;background:rgba(255,255,255,.055); }
+    .solution-label { color:#E9BBD0;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;font-weight:800; }
+    .solution-card h3 { font-size:1.65rem;margin:13px 0; }
+    .solution-card p { color:#D9C9D7;font-size:.92rem;max-width:440px; }
+    .solution-card a { display:inline-block;margin-top:12px;color:#F2C8DB;font-weight:700;font-size:.86rem; }
+    .portfolio { background:var(--paper); }
+    .portfolio-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:19px; }
+    .project { border:1px solid var(--line);border-radius:22px;overflow:hidden;background:white;transition:.25s ease; }
+    .project:hover { transform:translateY(-5px);box-shadow:var(--shadow); }
+    .project-preview { height:190px;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden; }
+    .project-preview .browser { width:100%;height:100%;border-radius:12px;background:white;box-shadow:0 10px 25px rgba(30,10,30,.13);padding:10px; }
+    .browser-bar { height:8px;display:flex;gap:4px;margin-bottom:10px; }
+    .browser-bar i { width:5px;height:5px;border-radius:50%;background:#D8B5C8; }
+    .browser-content { height:calc(100% - 18px);border-radius:7px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 1.15rem Manrope,sans-serif;letter-spacing:-.5px; }
+    .bg-cake { background:linear-gradient(135deg,#F3DCE5,#C99AB1); }.bg-derma { background:linear-gradient(135deg,#F8E6ED,#E5B8CC); }
+    .bg-auto { background:linear-gradient(135deg,#DDE2E8,#7C8796); }.bg-burger { background:linear-gradient(135deg,#F6D7A8,#B66A39); }
+    .bg-pet { background:linear-gradient(135deg,#DDF0E8,#8EBCA8); }.bg-cafe { background:linear-gradient(135deg,#E8D7C4,#9A745A); }
+    .bg-gross { background:linear-gradient(135deg,#E9E9E9,#7D7D7D); }.bg-mex { background:linear-gradient(135deg,#F2D7A4,#A95A46); }
+    .project-info { padding:19px 20px 21px; }
+    .project-info small { color:#A85D85;font-size:.66rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase; }
+    .project-info h3 { margin:7px 0 7px;color:var(--plum);font-size:1.08rem;letter-spacing:-.4px; }
+    .project-info p { margin:0;color:var(--muted);font-size:.82rem;min-height:43px; }
+    .project-link { display:inline-block;margin-top:13px;font-size:.8rem;font-weight:800;color:#A85D85; }
+    .portfolio-foot { margin-top:28px;display:flex;justify-content:center; }
+    .about { background:#F9F0F4; }
+    .about-grid { display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:center; }
+    .about-mark { min-height:310px;border-radius:28px;background:linear-gradient(145deg,#F8E6ED,#D98FB3);display:grid;place-items:center;position:relative;overflow:hidden; }
+    .about-mark:before,.about-mark:after { content:"";position:absolute;border:1px solid rgba(255,255,255,.65);border-radius:50%;width:280px;height:280px; }
+    .about-mark:after { width:390px;height:390px; }
+    .monogram { z-index:1;font:800 5.5rem Manrope,sans-serif;letter-spacing:-10px;color:var(--plum); }
+    .about-copy h2 { color:var(--plum);font-size:clamp(2rem,3.4vw,3rem);margin:14px 0; }
+    .about-copy p { color:var(--muted); }
+    .values { display:flex;gap:10px;flex-wrap:wrap;margin-top:22px; }
+    .values span { padding:9px 13px;border:1px solid rgba(42,15,46,.12);border-radius:30px;color:var(--plum);font-size:.78rem;font-weight:700;background:rgba(255,255,255,.6); }
+    .contact { background:var(--paper); }
+    .contact-panel { border-radius:30px;padding:55px;background:linear-gradient(125deg,#F8E6ED,#E9C4D6);display:flex;align-items:center;justify-content:space-between;gap:30px; }
+    .contact-panel h2 { color:var(--plum);font-size:clamp(2rem,4vw,3.5rem);margin:12px 0;max-width:600px; }
+    .contact-panel p { color:#685462;max-width:520px; }
+    footer { background:#1C0B20;color:#E9DDE7;padding:34px 0; }
+    .footer-row { display:flex;justify-content:space-between;align-items:center;gap:20px; }
+    footer .brand { color:white; } footer .brand small { color:#C4B2C2; }
+    footer p { color:#BDAEBC;font-size:.78rem;margin:0; }
+    .footer-links { display:flex;gap:18px;font-size:.8rem;color:#D8C8D6; }
+
+    .whatsapp-float {
+      position:fixed; right:24px; bottom:24px; z-index:40;
+      display:flex; align-items:center; gap:10px; padding:13px 18px;
+      border-radius:999px; background:#1f9d62; color:#fff;
+      box-shadow:0 12px 32px rgba(18,105,65,.28); font-weight:800;
+      font-size:.88rem; transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .whatsapp-float:hover { transform:translateY(-4px); box-shadow:0 16px 36px rgba(18,105,65,.34); }
+    .whatsapp-float svg { width:20px;height:20px;fill:currentColor; }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .menu-toggle { display:none; border:1px solid var(--line); background:white; color:var(--plum); border-radius:12px; width:42px;height:42px;font-size:1.25rem; cursor:pointer; }
+    @media (max-width:900px) {
+      .menu-toggle { display:grid;place-items:center; }
+      .navlinks {
+        display:none; position:absolute; top:70px; left:15px; right:15px; padding:18px;
+        background:rgba(255,250,252,.98); border:1px solid var(--line); border-radius:18px;
+        box-shadow:var(--shadow); flex-direction:column; align-items:stretch; gap:0;
+      }
+      .navlinks.open { display:flex; }
+      .navlinks a { padding:12px 8px; }
+    }
+    @media (max-width:600px) {
+      .whatsapp-float { right:14px;bottom:14px;padding:13px;width:52px;height:52px;justify-content:center; }
+      .whatsapp-float span { display:none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *, *::before, *::after { transition:none !important; animation:none !important; }
+      .reveal { opacity:1;transform:none; }
+    }
+
+    @media (max-width:900px) {
+      .navlinks { display:none; }
+      .hero-grid { grid-template-columns:1fr;gap:35px; }
+      .hero-art { min-height:390px; }
+      .service-grid { grid-template-columns:repeat(2,1fr); }
+      .portfolio-grid { grid-template-columns:repeat(2,1fr); }
+      .about-grid { grid-template-columns:1fr;gap:30px; }
+      .about-mark { min-height:230px; }
+    }
+    @media (max-width:600px) {
+      .container { width:min(100% - 30px,1160px); }
+      nav { height:70px; }
+      .nav-cta { padding:10px 14px;font-size:.78rem; }
+      .hero { padding:65px 0 60px; }
+      .hero-art { min-height:330px;padding:14px; }
+      .art-window { inset:42px 23px 36px;padding:16px; }
+      .tag-one { right:4px;top:50px; }.tag-two { left:1px;bottom:42px; }
+      section { padding:65px 0; }
+      .service-grid,.portfolio-grid,.solution-grid { grid-template-columns:1fr; }
+      .service-card { min-height:0; }
+      .project-preview { height:175px; }
+      .contact-panel { padding:30px 23px;display:block; }
+      .contact-panel .btn { margin-top:12px; }
+      .footer-row { flex-direction:column;align-items:flex-start; }
+      .footer-links { flex-wrap:wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <nav aria-label="Navegação principal">
+        <a class="brand" href="#inicio" aria-label="ArtCode início">
+          <span class="brand-mark">AC</span><span>ArtCode<small>CREATIVE DIGITAL STUDIO</small></span>
+        </a>
+        <div class="navlinks" id="navlinks">
+          <a href="#servicos">Serviços</a><a href="#solucoes">Soluções</a><a href="#portfolio">Portfólio</a><a href="#sobre">Sobre</a>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+        <a class="nav-cta" href="https://wa.me/5511955002572?text=Ol%C3%A1%21%20Quero%20solicitar%20um%20or%C3%A7amento%20com%20a%20ArtCode.">Solicitar orçamento ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Criatividade que conecta</div>
+          <h1>Ideias que ganham forma. <span>Marcas que evoluem.</span></h1>
+          <p class="hero-copy">Criamos experiências digitais que aproximam sua marca das pessoas — de sites e soluções digitais a design e presença estratégica nas redes sociais.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#servicos">Conheça nossos serviços ↗</a>
+            <a class="btn btn-outline" href="#portfolio">Explorar projetos</a>
+          </div>
+          <div class="micro-note"><i></i> Estratégia, criatividade e tecnologia em um só lugar.</div>
+        </div>
+        <div class="hero-art" aria-label="Composição visual abstrata da identidade ArtCode">
+          <span class="float-tag tag-one">Design com intenção ✦</span>
+          <span class="float-tag tag-two">Digital, do seu jeito ♡</span>
+          <div class="art-window">
+            <div class="window-top"><span class="mini-brand">ARTCODE®</span><span class="dots"><b></b><b></b><b></b></span></div>
+            <div class="mini-layout">
+              <div><div class="mini-title">Sua marca,<br>em outro nível.</div><div class="mini-text">Experiências digitais pensadas para conectar.</div><span class="mini-button">Descubra mais</span></div>
+              <div class="mini-orb"></div>
+            </div>
+            <div class="mini-cards"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="servicos">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">O que fazemos</div>
+          <h2>Soluções criativas para cada etapa da sua presença digital.</h2>
+          <p>Do primeiro contato com sua marca até a experiência de compra, ajudamos seu negócio a se apresentar melhor no digital.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal"><div class="service-icon">↗</div><h3>Landing Pages</h3><p>Páginas objetivas e atraentes para apresentar uma oferta, divulgar um serviço e incentivar o contato.</p><a class="small-link" href="https://wa.me/5511955002572?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20uma%20Landing%20Page.">Quero uma landing page →</a></article>
+          <article class="service-card reveal"><div class="service-icon">⌘</div><h3>Sites Institucionais</h3><p>Uma presença profissional para apresentar sua empresa, seus diferenciais, serviços e canais de contato.</p><a class="small-link" href="https://wa.me/5511955002572?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20um%20Site%20Institucional.">Quero um site →</a></article>
+          <article class="service-card reveal"><div class="service-icon">▦</div><h3>SystemPedidos</h3><p>Uma solução digital para negócios que desejam organizar melhor a experiência de pedidos.</p><a class="small-link" href="https://wa.me/5511955002572?text=Ol%C3%A1%21%20Quero%20conhecer%20o%20SystemPedidos.">Conhecer a solução →</a></article>
+          <article class="service-card reveal"><div class="service-icon">♡</div><h3>Cartão Fidelidade Digital</h3><p>Uma experiência de fidelização digital para aproximar sua marca dos clientes e incentivar novas visitas.</p><a class="small-link" href="https://wa.me/5511955002572?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20Cart%C3%A3o%20Fidelidade%20Digital.">Quero fidelizar clientes →</a></article>
+          <article class="service-card reveal"><div class="service-icon">✳</div><h3>Social Media</h3><p>Planejamento de conteúdo, organização do calendário e apoio na presença da sua marca nas redes sociais.</p><a class="small-link" href="https://wa.me/5511955002572?text=Ol%C3%A1%21%20Tenho%20interesse%20na%20gest%C3%A3o%20do%20Instagram.">Quero cuidar do Instagram →</a></article>
+          <article class="service-card reveal"><div class="service-icon">✎</div><h3>Design para Redes Sociais</h3><p>Artes avulsas, posts, stories e carrosséis alinhados à identidade visual do seu negócio.</p><a class="small-link" href="https://wa.me/5511955002572?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20design%20para%20redes%20sociais.">Quero minhas artes →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="solutions" id="solucoes">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Soluções digitais</div>
+          <h2>Tecnologia que trabalha junto com o seu negócio.</h2>
+          <p>Além de projetos sob medida, a ArtCode apresenta soluções digitais para facilitar a relação entre marcas e clientes.</p>
+        </div>
+        <div class="solution-grid">
+          <article class="solution-card reveal"><div class="solution-label">Para facilitar pedidos</div><h3>SystemPedidos</h3><p>Uma solução digital pensada para tornar o processo de pedidos mais organizado e oferecer uma experiência prática ao cliente.</p><a href="mailto:sarah.duete@gmail.com?subject=Quero%20conhecer%20o%20SystemPedidos">Tenho interesse ↗</a></article>
+          <article class="solution-card reveal"><div class="solution-label">Para valorizar quem volta</div><h3>Cartão Fidelidade Digital</h3><p>Leve a fidelização para o digital com uma apresentação simples, moderna e alinhada à identidade da sua marca.</p><a href="https://wa.me/5511955002572?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20Cart%C3%A3o%20Fidelidade%20Digital.%20Digital">Tenho interesse ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Projetos selecionados</div>
+          <h2>Ideias que já saíram do papel.</h2>
+          <p>Uma seleção de projetos do portfólio de desenvolvimento web de Sarah Duete. Explore cada experiência.</p>
+        </div>
+        <div class="portfolio-grid">
+          <article class="project reveal"><div class="project-preview bg-cake"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-content" style="background:#fff7fa;color:#87516e">GeCakes<br>♡</div></div></div><div class="project-info"><small>Site institucional</small><h3>GeCakes — Bolos e Doces</h3><p>Apresentação de produtos, galeria e informações de contato.</p><a class="project-link" href="https://gecakes.netlify.app/" target="_blank" rel="noopener">Visualizar projeto ↗</a></div></article>
+          <article class="project reveal"><div class="project-preview bg-derma"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-content" style="background:#fbf3f6;color:#87516e">DERMA<br>BEAUTY</div></div></div><div class="project-info"><small>Sistema web</small><h3>Derma Beauty</h3><p>Projeto para clínica de estética com área de clientes e painel administrativo.</p><a class="project-link" href="https://dermabeauty.onrender.com/" target="_blank" rel="noopener">Visualizar projeto ↗</a></div></article>
+          <article class="project reveal"><div class="project-preview bg-auto"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-content" style="background:#edf0f4;color:#35404b">AUTOTECH</div></div></div><div class="project-info"><small>Desenvolvimento web</small><h3>AutoTech</h3><p>Projeto automotivo com ferramentas digitais de apoio ao atendimento.</p><a class="project-link" href="https://autotech-lgtx.onrender.com/" target="_blank" rel="noopener">Visualizar projeto ↗</a></div></article>
+          <article class="project reveal"><div class="project-preview bg-burger"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-content" style="background:#fff5e8;color:#8d4828">PORTAL<br>BURGER</div></div></div><div class="project-info"><small>Site para restaurante</small><h3>Portal Burger</h3><p>Cardápio, promoções e formulário de pedidos para hamburgueria.</p><a class="project-link" href="https://portalburger.netlify.app/" target="_blank" rel="noopener">Visualizar projeto ↗</a></div></article>
+          <article class="project reveal"><div class="project-preview bg-pet"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-content" style="background:#eff9f4;color:#39735c">PetLife ♡</div></div></div><div class="project-info"><small>Site institucional</small><h3>PetLife — Clínica Veterinária</h3><p>Apresentação de serviços, galeria de imagens e contato.</p><a class="project-link" href="https://petlife-y5a7.onrender.com/" target="_blank" rel="noopener">Visualizar projeto ↗</a></div></article>
+          <article class="project reveal"><div class="project-preview bg-cafe"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-content" style="background:#f7f0e9;color:#795b45">MINA CAPELLE</div></div></div><div class="project-info"><small>Site institucional</small><h3>Mina Capelle</h3><p>Projeto de cafeteria com apresentação da marca e produtos.</p><a class="project-link" href="https://minacapelle.lovable.app/" target="_blank" rel="noopener">Visualizar projeto ↗</a></div></article>
+          <article class="project reveal"><div class="project-preview bg-gross"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-content" style="background:#f1f1f1;color:#3e3e3e">GROSS<br>BURGER</div></div></div><div class="project-info"><small>Site para restaurante</small><h3>Gross Burger</h3><p>Site com identidade visual própria e apresentação dos produtos.</p><a class="project-link" href="https://grossburgerbrasil.netlify.app/" target="_blank" rel="noopener">Visualizar projeto ↗</a></div></article>
+          <article class="project reveal"><div class="project-preview bg-mex"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-content" style="background:#fff4e6;color:#874333">HERMANITO</div></div></div><div class="project-info"><small>Site institucional</small><h3>Hermanito Cajamar</h3><p>Projeto para restaurante mexicano com cardápio e identidade visual.</p><a class="project-link" href="https://hermanitocajamar.lovable.app/" target="_blank" rel="noopener">Visualizar projeto ↗</a></div></article>
+        </div>
+        <div class="portfolio-foot"><a class="btn btn-outline" href="https://projetos-sarah.onrender.com/" target="_blank" rel="noopener">Ver portfólio completo de Sarah ↗</a></div>
+      </div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div class="container about-grid">
+        <div class="about-mark reveal"><div class="monogram">AC</div></div>
+        <div class="about-copy reveal">
+          <div class="eyebrow">Sobre a ArtCode</div>
+          <h2>Criatividade que conecta. Tecnologia que transforma.</h2>
+          <p>A ArtCode é um estúdio digital criativo que une desenvolvimento web, design e comunicação para ajudar negócios a construírem uma presença digital mais forte.</p>
+          <p>Cada projeto é uma oportunidade de transformar uma ideia em uma experiência clara, bonita e funcional — sempre respeitando a essência de cada marca.</p>
+          <div class="values"><span>Design com propósito</span><span>Experiências digitais</span><span>Olhar estratégico</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div><div class="eyebrow">Vamos conversar?</div><h2>Sua próxima ideia pode começar aqui.</h2><p>Conte um pouco sobre seu negócio e o que você deseja criar. Vamos pensar em uma solução para sua marca.</p></div>
+          <a class="btn btn-primary" href="https://wa.me/5511955002572?text=Ol%C3%A1%21%20Quero%20conversar%20sobre%20um%20projeto%20com%20a%20ArtCode.">Solicitar orçamento ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <a class="brand" href="#inicio"><span class="brand-mark">AC</span><span>ArtCode<small>CREATIVE DIGITAL STUDIO</small></span></a>
+      <p>© 2026 ArtCode. Criatividade que conecta. Tecnologia que transforma.</p>
+      <div class="footer-links"><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="https://projetos-sarah.onrender.com/" target="_blank" rel="noopener">Sarah Duete</a></div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5511955002572?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20ArtCode%20e%20quero%20saber%20mais." target="_blank" rel="noopener" aria-label="Conversar com a ArtCode pelo WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.87 3 3.04 8.78 3.04 15.9c0 2.28.61 4.51 1.77 6.48L3 29l6.82-1.78a13.1 13.1 0 0 0 6.22 1.57h.01c7.16 0 13-5.79 13-12.9 0-3.45-1.35-6.69-3.8-9.13A12.9 12.9 0 0 0 16.04 3zm0 23.6h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-4.05 1.06 1.08-3.93-.26-.41a10.65 10.65 0 0 1-1.65-5.68c0-5.9 4.85-10.7 10.8-10.7 2.88 0 5.59 1.11 7.62 3.13a10.58 10.58 0 0 1 3.16 7.57c0 5.9-4.85 10.7-10.79 10.7zm5.92-8.02c-.32-.16-1.9-.93-2.2-1.04-.3-.11-.51-.16-.73.16-.21.32-.83 1.04-1.02 1.25-.19.21-.38.24-.7.08-.32-.16-1.35-.49-2.57-1.56-.95-.83-1.59-1.85-1.78-2.17-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.57-.08-.16-.73-1.74-1-2.38-.26-.62-.53-.54-.73-.55h-.62c-.21 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.68s1.16 3.11 1.32 3.33c.16.21 2.28 3.46 5.52 4.85.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.39.19-1.53-.08-.13-.3-.21-.62-.37z"/></svg>
+    <span>Fale com a gente</span>
+  </a>
+  <script>
+    // Menu compacto para telas menores
+    const menuButton = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('#navlinks');
+
+    if (menuButton && navigation) {
+      menuButton.addEventListener('click', () => {
+        const isOpen = navigation.classList.toggle('open');
+        menuButton.setAttribute('aria-expanded', String(isOpen));
+        menuButton.textContent = isOpen ? '×' : '☰';
+      });
+
+      navigation.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          navigation.classList.remove('open');
+          menuButton.setAttribute('aria-expanded', 'false');
+          menuButton.textContent = '☰';
+        });
+      });
+    }
+
+    // Revela os elementos suavemente conforme entram na tela.
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('visible'));
+    }
+  </script>
+
+</body>
+</html>
