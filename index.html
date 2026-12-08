@@ -350,6 +350,55 @@
       .navlinks { background:rgba(13,5,10,.99);border-color:rgba(242,126,174,.25); }
     }
 
+  
+    /* Capas editoriais dos projetos */
+    .project-preview { height:235px;padding:14px;background:#21111B; }
+    .cover-site { width:100%;height:100%;border-radius:12px;overflow:hidden;position:relative;box-shadow:0 12px 28px rgba(0,0,0,.25); }
+    .cover-nav { height:30px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;font:700 7px "DM Sans",sans-serif;letter-spacing:.35px; }
+    .cover-nav span { font-size:5px;letter-spacing:.7px;opacity:.75; }
+    .cake-site { background:#FFF5F7;color:#71465B; }
+    .cake-site .cover-nav { border-bottom:1px solid #F0DCE4; }
+    .cake-site .cover-nav b { font:800 12px Manrope,sans-serif;color:#9B5575; }
+    .cake-hero { height:calc(100% - 58px);display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:12px 15px 4px;gap:5px; }
+    .cake-hero small,.burger-hero small { display:block;font-size:5px;letter-spacing:1.2px;font-weight:800;margin-bottom:7px; }
+    .cake-hero strong,.burger-hero strong { display:block;font:800 clamp(13px,1.7vw,21px)/1.08 Manrope,sans-serif;letter-spacing:-.8px; }
+    .cake-hero i,.burger-hero i { display:inline-block;margin-top:10px;padding:6px 8px;background:#A96986;color:white;border-radius:3px;font-style:normal;font-size:5px;font-weight:700; }
+    .cake-art { height:100px;position:relative;display:grid;place-items:center; }
+    .cake-plate { position:absolute;bottom:12px;width:90%;height:17px;border-radius:50%;background:#E8C9D5;box-shadow:0 5px 8px #D8B5C5; }
+    .cake-body { position:absolute;bottom:25px;width:67px;height:42px;border-radius:8px 8px 12px 12px;background:linear-gradient(90deg,#D99BB4,#F5D5DF 48%,#C77F9D);box-shadow:inset 0 -8px rgba(145,73,104,.13); }
+    .cake-top { position:absolute;bottom:61px;width:67px;height:16px;border-radius:50%;background:#FFF0F4;border:3px solid #E6B9CA; }
+    .cake-berry { position:absolute;bottom:73px;color:#A94770;font-size:13px; }
+    .cake-bottom { height:28px;background:#F1DFE6;color:#9A637B;display:flex;align-items:center;justify-content:space-around;font-size:5px;font-weight:800;letter-spacing:1px; }
+    .auto-site { background:linear-gradient(125deg,#111820,#273544);color:#F5F7FA; }
+    .auto-site .cover-nav { border-bottom:1px solid rgba(255,255,255,.13); }
+    .auto-site .cover-nav b { font:800 12px Manrope,sans-serif;letter-spacing:1px; }.auto-site .cover-nav b span { color:#62B9E8;font-size:14px; }
+    .auto-hero { position:absolute;left:17px;top:57px;z-index:2; }
+    .auto-hero small { color:#72C4EF;font-size:5px;letter-spacing:1px; }
+    .auto-hero strong { display:block;font:800 clamp(17px,2.2vw,26px)/.98 Manrope,sans-serif;letter-spacing:-1px; }
+    .auto-hero i { display:inline-block;margin-top:12px;padding:6px 8px;border:1px solid #65B8E3;color:#BDEAFF;font-style:normal;font-size:5px;font-weight:800; }
+    .auto-car { position:absolute;right:7px;bottom:33px;width:53%;height:55px; }
+    .auto-car span { position:absolute;left:4px;right:2px;bottom:12px;height:29px;background:linear-gradient(145deg,#8FA7BA,#263B4D 70%);border-radius:48% 55% 20% 18%;transform:skewX(-13deg);box-shadow:0 10px 15px #080D12; }
+    .auto-car span:before { content:"";position:absolute;left:17px;top:-15px;width:54%;height:22px;background:linear-gradient(135deg,#8FA7BA,#344D61);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%); }
+    .auto-car b { position:absolute;bottom:2px;left:22%;width:13px;height:13px;border-radius:50%;background:#111820;border:3px solid #AFC4D3;box-shadow:37px 0 0 -3px #111820,37px 0 0 0 #AFC4D3; }
+    .auto-footer { position:absolute;bottom:0;left:0;right:0;height:24px;background:#0B1118;color:#9CB5C7;display:grid;place-items:center;font-size:5px;letter-spacing:1px;font-weight:800; }
+    .burger-site { background:#FFF0D9;color:#532B1D; }
+    .burger-site .cover-nav { border-bottom:1px solid #EBD3B4; }
+    .burger-site .cover-nav b { font:900 11px Manrope,sans-serif;color:#8A3F22;letter-spacing:.4px; }
+    .burger-hero { height:calc(100% - 52px);display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:8px 13px; }
+    .burger-hero small { color:#A34D2A; }
+    .burger-hero strong { color:#51291B; }
+    .burger-hero i { background:#9C4B27; }
+    .burger-art { height:105px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;filter:drop-shadow(0 7px 5px rgba(83,43,29,.2)); }
+    .burger-art span { display:block;position:relative; }
+    .bun-top { width:74px;height:31px;background:linear-gradient(#F6C77E,#D98C42);border-radius:50px 50px 12px 12px;border-bottom:4px solid #B96832; }
+    .lettuce { width:80px;height:8px;background:#6C9B43;border-radius:50%;margin-top:-1px; }
+    .cheese { width:76px;height:8px;background:#F4C84F;clip-path:polygon(0 0,100% 0,90% 100%,10% 100%); }
+    .patty { width:77px;height:13px;background:#69351F;border-radius:5px; }
+    .bun-base { width:73px;height:14px;background:linear-gradient(#E8AC61,#C87938);border-radius:4px 4px 18px 18px; }
+    .burger-bottom { height:22px;background:#8F4224;color:#FFF0D9;display:grid;place-items:center;font-size:5px;font-weight:800;letter-spacing:1.1px; }
+    @media(max-width:900px) { .project-preview { height:220px; } }
+    @media(max-width:600px) { .project-preview { height:235px; }.cake-hero strong,.burger-hero strong { font-size:21px; }.auto-hero strong { font-size:26px; } }
+
   </style>
 </head>
 <body>
@@ -436,9 +485,9 @@
           <p>Conheça alguns trabalhos e explore o portfólio completo para ver outras experiências e projetos.</p>
         </div>
         <div class="portfolio-grid">
-          <article class="project reveal"><div class="project-preview bg-cake"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-content" style="background:#fff7fa;color:#87516e">GeCakes<br>♡</div></div></div><div class="project-info"><small>Site institucional</small><h3>GeCakes — Bolos e Doces</h3><p>Apresentação da marca, produtos e informações de contato.</p><a class="project-link" href="https://gecakes.netlify.app/" target="_blank" rel="noopener">Visualizar projeto ↗</a></div></article>
-          <article class="project reveal"><div class="project-preview bg-auto"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-content" style="background:#edf0f4;color:#35404b">AUTOTECH</div></div></div><div class="project-info"><small>Projeto web</small><h3>AutoTech</h3><p>Experiência digital com identidade visual voltada ao segmento automotivo.</p><a class="project-link" href="https://autotech-lgtx.onrender.com/" target="_blank" rel="noopener">Visualizar projeto ↗</a></div></article>
-          <article class="project reveal"><div class="project-preview bg-burger"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-content" style="background:#fff5e8;color:#8d4828">PORTAL<br>BURGER</div></div></div><div class="project-info"><small>Site para restaurante</small><h3>Portal Burger</h3><p>Apresentação de hamburgueria com cardápio e informações para clientes.</p><a class="project-link" href="https://portalburger.netlify.app/" target="_blank" rel="noopener">Visualizar projeto ↗</a></div></article>
+          <article class="project reveal"><div class="project-preview cover-cake"><div class="cover-site cake-site"><div class="cover-nav"><b>GeCakes</b><span>INÍCIO　 DOCES　 CONTATO</span></div><div class="cake-hero"><div><small>FEITO COM CARINHO</small><strong>Um toque doce<br>para momentos<br>especiais.</strong><i>Conheça nossas delícias　↗</i></div><div class="cake-art"><span class="cake-plate"></span><span class="cake-body"></span><span class="cake-top"></span><span class="cake-berry">♥</span></div></div><div class="cake-bottom"><span>BOLOS ARTESANAIS</span><span>♡　 DOCES ESPECIAIS</span></div></div></div><div class="project-info"><small>Site institucional</small><h3>GeCakes — Bolos e Doces</h3><p>Apresentação da marca, produtos e informações de contato.</p><a class="project-link" href="https://gecakes.netlify.app/" target="_blank" rel="noopener">Visualizar projeto ↗</a></div></article>
+          <article class="project reveal"><div class="project-preview cover-auto"><div class="cover-site auto-site"><div class="cover-nav"><b>AUTOTECH<span>.</span></b><span>HOME　 SERVIÇOS　 CONTATO</span></div><div class="auto-hero"><small>TECNOLOGIA E PERFORMANCE</small><strong>Seu carro em<br>boas mãos.</strong><i>CONHEÇA A AUTOTECH　↗</i></div><div class="auto-car"><span></span><b></b></div><div class="auto-footer">MANUTENÇÃO　 •　 CONFIANÇA　 •　 QUALIDADE</div></div></div><div class="project-info"><small>Projeto web</small><h3>AutoTech</h3><p>Experiência digital com identidade visual voltada ao segmento automotivo.</p><a class="project-link" href="https://autotech-lgtx.onrender.com/" target="_blank" rel="noopener">Visualizar projeto ↗</a></div></article>
+          <article class="project reveal"><div class="project-preview cover-burger"><div class="cover-site burger-site"><div class="cover-nav"><b>PORTAL BURGER</b><span>MENU　 SOBRE　 PEDIR</span></div><div class="burger-hero"><div><small>O SABOR QUE CONQUISTA</small><strong>Seu momento<br>merece um<br>burger especial.</strong><i>VER CARDÁPIO　↗</i></div><div class="burger-art"><span class="bun-top"></span><span class="lettuce"></span><span class="cheese"></span><span class="patty"></span><span class="bun-base"></span></div></div><div class="burger-bottom">FEITO NA HORA. FEITO PRA VOCÊ.</div></div></div><div class="project-info"><small>Site para restaurante</small><h3>Portal Burger</h3><p>Apresentação de hamburgueria com cardápio e informações para clientes.</p><a class="project-link" href="https://portalburger.netlify.app/" target="_blank" rel="noopener">Visualizar projeto ↗</a></div></article>
         </div>
         <div class="portfolio-foot"><a class="btn btn-outline" href="https://projetos-sarah.onrender.com/" target="_blank" rel="noopener">Ver portfólio completo de Sarah ↗</a></div>
       </div>
